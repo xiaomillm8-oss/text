@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事实核查助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-search"></i> 事实核查助手</h1>
+                <p>验证信息真伪，传播真实声音</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <div class="input-container">
+                    <textarea 
+                        id="factInput" 
+                        placeholder="请输入需要核查的事实、观点或谣言..."
+                        rows="4"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="clearBtn" class="btn-secondary">
+                            <i class="fas fa-eraser"></i> 清空
+                        </button>
+                        <button id="checkBtn" class="btn-primary">
+                            <i class="fas fa-search"></i> 开始核查
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核查结果区域 -->
+            <div id="resultSection" class="result-section hidden">
+                <div class="result-header">
+                    <h3>核查结果</h3>
+                    <div class="result-status">
+                        <span id="statusIcon" class="status-icon"></span>
+                        <span id="statusText" class="status-text"></span>
+                    </div>
+                </div>
+                
+                <div class="result-content">
+                    <div class="result-card">
+                        <div class="result-summary">
+                            <h4>核查摘要</h4>
+                            <p id="summaryText"></p>
+                        </div>
+                        
+                        <div class="result-details">
+                            <h4>详细分析</h4>
+                            <div id="detailsContent"></div>
+                        </div>
+                        
+                        <div class="result-sources">
+                            <h4>参考来源</h4>
+                            <div id="sourcesList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史记录区域 -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>历史记录</h3>
+                    <button id="clearHistoryBtn" class="btn-text">
+                        <i class="fas fa-trash"></i> 清空历史
+                    </button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <!-- 历史记录项将在这里动态生成 -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="check">
+                <i class="fas fa-search"></i>
+                <span>核查</span>
+            </button>
+            <button class="nav-item" data-tab="history">
+                <i class="fas fa-history"></i>
+                <span>历史</span>
+            </button>
+            <button class="nav-item" data-tab="about">
+                <i class="fas fa-info-circle"></i>
+                <span>关于</span>
+            </button>
+        </nav>
+
+        <!-- 加载指示器 -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="loading-spinner"></div>
+            <p>正在核查中...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
